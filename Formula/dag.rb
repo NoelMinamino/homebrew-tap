@@ -1,8 +1,8 @@
 class Dag < Formula
   desc "DNS Anomaly Generator - High-performance DNS query tool and protocol fuzzer"
   homepage "https://github.com/NoelMinamino/KariDNS"
-  url "https://github.com/NoelMinamino/KariDNS/archive/refs/tags/v0.6.2.tar.gz"
-  sha256 "9eac9229e54bc598c2df2669ae35fcd3b8388f38eab47e1692ccbe5703a754b2"
+  url "https://github.com/NoelMinamino/KariDNS/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "5ac512eb19c787f76ab3c58f292b805b04c977b090c9d8676914a0a46509846c"
   license "MIT"
 
   depends_on "pkgconf" => :build
@@ -21,11 +21,18 @@ class Dag < Formula
 
     system "./configure", *args
     system "make", "dag"
+    system "make", "dnsqps", "DQ_XDP_CFLAGS="   # no AF_XDP path (Linux): the formula needs no libxdp or libbpf
+    bin.install "dnsqps"
+    man1.install "man/dnsqps.1" if File.exist?("man/dnsqps.1")
+    doc.install "docs/dnsqps.md" if File.exist?("docs/dnsqps.md")
     bin.install "dag"
+    man1.install "man/dag.1" if File.exist?("man/dag.1")      # generated from docs/dag.md
+    man1.install "man/dag-replay.1" if File.exist?("man/dag-replay.1")   # dag --replay, from docs/dag_replay.md (make man; 0.7 and later)
     doc.install "README.md", "docs/dag.md" if File.exist?("docs/dag.md")
   end
 
   test do
     assert_match "dag", shell_output("#{bin}/dag --help 2>&1", 0)
+    assert_match "dnsqps", shell_output("#{bin}/dnsqps --version 2>&1", 0)
   end
 end
