@@ -1,8 +1,8 @@
 class Dag < Formula
   desc "DNS Anomaly Generator - High-performance DNS query tool and protocol fuzzer"
   homepage "https://github.com/NoelMinamino/KariDNS"
-  url "https://github.com/NoelMinamino/KariDNS/archive/refs/tags/v0.7.0.tar.gz"
-  sha256 "5ac512eb19c787f76ab3c58f292b805b04c977b090c9d8676914a0a46509846c"
+  url "https://github.com/NoelMinamino/KariDNS/archive/refs/tags/v0.7.1.tar.gz"
+  sha256 "c77f69ff1b5746082b781fdf10026c96ace21e835d7439feeb769beecce6fc1f"
   license "MIT"
 
   depends_on "pkgconf" => :build
